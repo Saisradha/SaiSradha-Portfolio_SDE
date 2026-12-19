@@ -97,7 +97,7 @@ export function scrollArt() {
     line.style.setProperty('--progress', progress);
   }
   const art = $('.orbit-lines');
-  if (scrollY <= h) art.style.transform = still ? '' : `translateY(${scrollY * .062}px) rotate(${scrollY * .013}deg)`;
+  if (art && scrollY <= h) art.style.transform = still ? '' : `translateY(${scrollY * .062}px) rotate(${scrollY * .013}deg)`;
 }
 
 export function animations() {

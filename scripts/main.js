@@ -4,7 +4,7 @@ import { action, copy, mountPanels, openPanel, toast } from './ui.js';
 import { initTheme, setTheme, toggleMotion } from './theme.js';
 import { initNavigation } from './navigation.js';
 import { animations } from './animations.js';
-import { scene } from './three-scene.js';
+
 import { initProjects, showProject } from './projects.js';
 import { initExperience } from './experience.js';
 import { initSkills, chooseSkill } from './skills.js';
@@ -59,6 +59,13 @@ initSkills();
 initExperience();
 initNavigation({ showProject, chooseSkill });
 animations();
-scene();
+let flight;
+function loadFlight() {
+  if (!document.documentElement.hasAttribute('data-recruiter')) {
+    flight ??= import('./flight.js').then(module => module.scene());
+  }
+}
+document.addEventListener('sc:mode',loadFlight);
+loadFlight();
 initGitHub();
 easterEggs();

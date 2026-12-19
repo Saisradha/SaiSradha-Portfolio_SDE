@@ -15,7 +15,9 @@ export const header = `
   <header class="masthead" id="masthead">
     <div class="frame topline">
       <a class="brand" href="#home" aria-label="${profile.name} · Home">${mark}</a>
+      <nav class="bookmarks" aria-label="Portfolio"><a href="#projects">Work</a><a href="#about">Profile</a><a href="#experience">Experience</a><a href="#skills">Skills</a></nav>
       <nav class="top-actions" aria-label="Quick actions">
+        <button class="sun js-control" aria-label="Switch theme" data-action="theme">${icon('moon',18)}</button>
         <a href="?mode=recruiter" class="recruit-link" aria-label="Recruiter Mode">${icon('userRoundSearch', 17)}<span>Recruiter<span class="full-label"> Mode</span></span></a>
         <button type="button" class="key-button js-control" data-action="palette" aria-keyshortcuts="Control+K Meta+K">
           ${icon('search', 17)} <span class="sr-only">Open command palette</span><kbd data-modifier>Ctrl</kbd> <kbd>K</kbd>
@@ -26,57 +28,16 @@ export const header = `
   </header>`;
 
 export const hero = `
-  <section id="home" aria-labelledby="hero-name">
-    <div class="hero-light" aria-hidden="true"></div>
-    <div class="frame hero-body">
-      <div class="hero-copy">
-        <p class="hello enter" style="--order:0"><span></span>Hello, I'm</p>
-        <h1 id="hero-name"><span><span class="name-line enter" style="--order:1">${profile.first}</span></span>
-          <span><span class="name-line enter" style="--order:2">${profile.last}<span class="accent">.</span></span></span></h1>
-        <div class="role enter" style="--order:3">
-          ${icon('codeXml', 26)}<span aria-hidden="true" id="role-text">${e(profile.roles[0])}</span><i></i>
-          <span class="sr-only">${e(profile.roles.join(', '))}</span>
-        </div>
-        <p class="lead enter" style="--order:4">${e(profile.intro)}</p>
-        <div class="hero-actions enter" style="--order:5">
-          <a href="#projects" class="button primary magnetic">Explore My Work ${icon('arrowDownRight', 19)}</a>
-          ${resumeLink('button outline magnetic')}
-        </div>
-        <div class="hero-meta enter" style="--order:6">
-          <div class="socials">
-            <a href="${links.github}" ${external} aria-label="GitHub" title="GitHub">${icon('github', 21)}</a>
-            <a href="${links.linkedin}" ${external} aria-label="LinkedIn" title="LinkedIn">${icon('linkedin', 22)}</a>
-            <a href="${links.email}" aria-label="Contact me by email" title="Email">${icon('mail', 21)}</a>
-          </div>
-          <div class="place">${icon('mapPin', 15)}<span>${profile.location}</span><i>·</i><time class="clock" data-clock>IST</time></div>
-        </div>
-      </div>
-      <div class="hero-art enter" style="--order:2" id="art">
-        <div class="halo"></div>
-        <svg class="orbit-lines" viewBox="0 0 680 680" fill="none" aria-hidden="true">
-          <circle class="track" cx="340" cy="340" r="296"/>
-          <circle class="ticks" cx="340" cy="340" r="312" stroke-dasharray="1 9.21"/>
-          <g class="orbit-path">
-            <ellipse cx="340" cy="340" rx="333" ry="174" transform="rotate(-34 340 340)"/>
-            <circle cx="616" cy="154" r="3.5"/><circle cx="65" cy="526" r="2.4"/>
-          </g>
-          <g class="crosses" stroke-linecap="round">
-            <path d="M126 131h10m-5-5v10M543 550h10m-5-5v10M626 340h18M36 340h18M340 36v17M340 627v17"/>
-          </g>
-          <circle class="orbit-point" cx="517.6" cy="103.2" r="3"/>
-        </svg>
-        <div id="sculpture" role="img" aria-label="A folded knot of luminous blue glass">
-          <picture>
-            <source media="(max-width: 880px)" srcset="assets/images/loop-512.webp">
-            <img class="poster" src="assets/images/loop.webp" alt="" width="1080" height="1080" fetchpriority="high">
-          </picture>
-          <canvas aria-hidden="true" width="1" height="1"></canvas>
-        </div>
-        <span class="drag-hint" hidden>${icon('rotate3d', 16)} <span>Drag to rotate</span></span>
-      </div>
-    </div>
-    <a class="scroll-cue" href="#about">${icon('arrowDown', 18)} <span>Scroll to explore</span></a>
-  </section>`;
+<section id="home" aria-labelledby="hero-name">
+<div class="hero-light" hidden></div>
+<div id="film">
+<div id="credit"><div id="role-text">Software Engineer</div><h1 id="hero-name">SaiSradha<span class="sr-only"> Chennuri</span></h1></div>
+<canvas id="flight" aria-hidden="true"></canvas>
+<div id="caption"><small></small><h2></h2><p></p><a href="#projects">Open project ↗</a></div>
+<footer id="transport"><div class="loc">Hyderabad, IN<br><time data-clock>IST</time></div>
+<button id="advance"><b>↓</b><span>Scroll to explore</span></button>
+<div class="stops"><button aria-label="Introduction"></button><button aria-label="AssessFlow"></button><button aria-label="TrailTab"></button><button aria-label="CleanOS"></button></div></footer>
+</div></section>`;
 
 export const assistantOrb = '<span class="assistant-orb" aria-hidden="true"><i></i></span>';
 const dockSections = sections.filter(s => !['certifications', 'github'].includes(s.id));
