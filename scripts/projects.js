@@ -56,9 +56,20 @@ function mediaView(container, project, initial = 0, zoomed = false) {
   };
   $$('[data-photo]',container).forEach(b => b.addEventListener('click',()=>nextPhoto(+b.dataset.photo)));
   let touchStart;
-  screen.addEventListener('touchstart', ev => { touchStart = ev.touches[0]; },{passive:true});
+  screen.addEventListener('touchstart', ev => {
+    touchStart = items.length > 1 && ev.touches.length === 1 ? ev.touches[0] : null;
+  },{passive:true});
+  // Claim horizontal movement before the browser begins a kinetic scroll.
+  // Otherwise a tap on Back after a quick swipe can merely stop the fling.
+  screen.addEventListener('touchmove', ev => {
+    if (!touchStart || ev.touches.length !== 1) return;
+    const dx = Math.abs(ev.touches[0].clientX - touchStart.clientX);
+    const dy = Math.abs(ev.touches[0].clientY - touchStart.clientY);
+    if (dy > 10 && dy > dx) touchStart = null;
+    else if (dx > Math.max(8,dy*1.3) && ev.cancelable) ev.preventDefault();
+  },{passive:false});
   screen.addEventListener('touchend', ev => {
-    if (!touchStart || items.length < 2) return;
+    if (!touchStart) return;
     const dx = ev.changedTouches[0].clientX - touchStart.clientX;
     const dy = ev.changedTouches[0].clientY - touchStart.clientY;
     if (Math.abs(dx) > Math.max(45,Math.abs(dy)*1.3)) {

@@ -1,6 +1,9 @@
 /* Everything is readable at rest. Only enhance content while it enters the viewport. */
-.opening #intro { display: grid !important; position: fixed; inset: 0; z-index: 100; background: transparent; place-items: center; color: #f5f5f7; pointer-events: none; animation: dismiss 1.6s forwards }
-.opening #intro::before { content: ""; position: absolute; inset: 0; background: #08090b; animation: dissolve .53s var(--ease) 1s both }
+.opening #intro { display: grid !important; position: fixed; inset: 0; z-index: 100; background: #08090b; place-items: center; color: #f5f5f7; pointer-events: none; animation: dissolve .45s ease 1.06s forwards }
+/* The intro is opaque at first. Keep the scene out of the compositor until
+   the monogram is drawn. A tap or keystroke clears .opening immediately. */
+.opening #portfolio { animation: show-page .16s ease .66s backwards }
+.opening main > .section { content-visibility: auto; contain-intrinsic-block-size: auto 870px }
 .intro-mark { position: absolute; left: var(--gutter); top: calc(var(--top) / 2); transform-origin: center; animation: settle 1.54s var(--ease) both }
 .intro-mark .monogram { color: #f5f5f7 }
 .intro-mark path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ink .62s var(--ease) .06s forwards }
@@ -8,13 +11,12 @@
 .intro-name { position: relative; top: 42px; font: 520 clamp(20px,3vw,30px)/1.2 var(--display); letter-spacing: -.045em; animation: signature 1.22s var(--ease) both }
 .skip-intro { position: absolute; top: 24px; right: var(--gutter); font: 12px var(--mono); color: #ddd; display: flex; align-items: center; gap: 8px; padding: 12px; pointer-events: auto }
 .skip-intro span { border: 1px solid #ffffff33; border-radius: 5px; padding: 2px 5px }
-.opening .brand { opacity: 0 }
+.opening .brand { animation: unveil .21s ease 1.32s both }
 .opening .enter { animation: arrive .58s var(--ease) calc(.94s + var(--order)*.046s) both }
 .opening .hero-art { animation-name: settle-art }
-/* Wait to paint the artwork and glass controls until the intro clears.
-   Any interaction removes .opening and reveals the controls immediately. */
 .opening .hero-light, .opening .top-actions { animation: unveil .32s var(--ease) .9s backwards }
 .opening .dock, .opening #assistant-button { animation: tools-in .35s var(--ease) 1.13s backwards }
+@keyframes show-page { from { visibility: hidden } to { visibility: visible } }
 @keyframes unveil {
   from { visibility: hidden; opacity: 0 }
   to { visibility: visible; opacity: 1 }
@@ -29,9 +31,8 @@
   100% { transform: translate(0,-50%) scale(1) }
 }
 @keyframes signature { 0%,32% { opacity: 0; transform: translateY(10px) } 63%,78% { opacity: 1; transform: translateY(0) } 100% { opacity: 0; transform: translateY(-6px) } }
-@keyframes dissolve { from { opacity: 1 } to { opacity: 0 } }
-@keyframes dismiss { 0%,94% { opacity: 1 } 100% { opacity: 0; visibility: hidden } }
-@keyframes arrive { from { opacity: 0; transform: translateY(22px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes dissolve { from { opacity: 1 } to { opacity: 0; visibility: hidden } }
+@keyframes arrive { from { visibility: hidden; opacity: 0; transform: translateY(18px) } to { visibility: visible; opacity: 1; transform: translateY(0) } }
 @keyframes settle-art { from { visibility: hidden; transform: scale(.96) } to { visibility: visible; transform: scale(1) } }
 @keyframes blink { 50% { opacity: .15 } }
 @keyframes bob { 0%,100% { transform: translateY(-1px) } 55% { transform: translateY(4px) } }

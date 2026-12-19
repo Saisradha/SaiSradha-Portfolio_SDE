@@ -63,7 +63,7 @@ export async function launch() {
     } : { headless:true });
     console.log('Testing the static export on', engine, browser.version());
     const errors = [];
-    async function page({width=1440,height=900,theme='dark',mode='reduce',api=fixtures,setup,href='#home',settings={}}={}) {
+    async function page({width=1440,height=900,theme='dark',mode='reduce',api=fixtures,setup,href='#home',intro=false,settings={}}={}) {
       const touch = width <= 768;
       const p = await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch && engine!=='firefox',
         reducedMotion:mode, ...settings});
@@ -90,6 +90,12 @@ export async function launch() {
       if (api) await p.route('https://api.github.com/**',api);
       if (theme === 'light') await p.addInitScript(()=>localStorage.setItem('sc:theme','light'));
       if (setup) await setup(p);
+      // The skip control can be used before fonts and offscreen projects load.
+      if (intro) {
+        await p.goto(host + href, { waitUntil:'commit' });
+        await visible(p,'.opening .skip-intro');
+        return p;
+      }
       await p.goto(host + href);
       if (settings.javaScriptEnabled !== false) {
         await visible(p, href.includes('mode=recruiter') ? '#overview' : '#feature-title');

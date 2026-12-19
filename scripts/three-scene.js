@@ -1,6 +1,49 @@
 import { $, clamp } from './shared.js';
 import { reduced, recruiterMode } from './ui.js';
 
+// Keep shader compilation off the main thread where the browser supports it.
+// A separate surface leaves the original canvas available if WebGL is only
+// supported on the main thread. Coalesce moves while a frame is in progress.
+function startWorker(canvas, compact, ready, present, fallback) {
+  if (!canvas.transferControlToOffscreen || !window.Worker) return false;
+  const output = canvas.cloneNode(false);
+  let worker, shown = false, busy = false, pending = null;
+  function send(pose) {
+    if (busy) { pending = pose; return; }
+    busy = true;
+    worker.postMessage({ pose, size: canvas.width });
+  }
+  function stop() {
+    if (!worker) return;
+    worker.terminate();
+    worker = null;
+    if (shown) output.replaceWith(canvas);
+    fallback();
+  }
+  try {
+    const surface = output.transferControlToOffscreen();
+    worker = new Worker(new URL('./sculpture-worker.js', import.meta.url), { type: 'module' });
+    worker.onerror = event => { event.preventDefault(); stop(); };
+    worker.onmessage = ({ data }) => {
+      if (!worker) return;
+      if (data === 'lost') return stop();
+      if (data === 'ready') return ready(send);
+      busy = false;
+      if (!shown) {
+        shown = true;
+        canvas.replaceWith(output);
+        present();
+      }
+      if (pending) { send(pending); pending = null; }
+    };
+    worker.postMessage({ surface, compact }, [surface]);
+    return true;
+  } catch {
+    worker?.terminate();
+    return false;
+  }
+}
+
 // A pre-rendered still is always present. Phones request WebGL only on interaction.
 export function scene() {
   const host = $('#sculpture'), poster = $('.poster', host), hint = $('.drag-hint');
@@ -50,7 +93,6 @@ export function scene() {
     viewY += (y - viewY) * ease;
     draw({ x: viewX, y: viewY, z: origin.z + (autonomous ? .13 * Math.sin(elapsed * .155) + scroll * .29 : 0),
       light: light(), time: .28 * Math.sin(elapsed * .27), scale: 1 - scroll * .15 });
-    host.classList.add('is-live');
     if (autonomous || interactive || Math.abs(x - viewX) + Math.abs(y - viewY) > .001) {
       frame = requestAnimationFrame(update);
     }
@@ -69,23 +111,38 @@ export function scene() {
     host.setAttribute('aria-label', 'A folded knot of luminous blue glass');
     hint.hidden = true;
   }
-  async function load() {
-    if (draw || unavailable || loading || recruiterMode()) return;
+  function present() {
+    host.classList.add('is-live');
+  }
+  function ready(renderer) {
+    loading = false;
+    draw = renderer;
+    size();
+    hint.hidden = false;
+    play();
+  }
+  async function loadOnPage() {
+    stop();
+    draw = null;
+    host.classList.remove('is-live');
     loading = true;
     try {
       const { sculpture } = await import('./sculpture.js');
-      draw = sculpture(canvas, compact.matches);
-      if (!draw) return plain();
-      size();
-      hint.hidden = false;
-      play();
+      const render = sculpture(canvas, compact.matches);
+      if (!render) return plain();
+      ready(pose => { render(pose); present(); });
     } catch { plain(); }
     finally { loading = false; }
+  }
+  function load() {
+    if (draw || unavailable || loading || recruiterMode()) return;
+    loading = true;
+    if (!startWorker(canvas, compact.matches, ready, present, loadOnPage)) loadOnPage();
   }
   function sync() {
     if (stopped()) return stop();
     size();
-    if (idle()) load();
+    if (idle() && !document.documentElement.classList.contains('opening')) load();
     play();
   }
   function engage() {
@@ -151,6 +208,7 @@ export function scene() {
     sync();
   });
   window.addEventListener('resize', sync);
+  document.addEventListener('sc:intro-end', sync, { once: true });
   document.addEventListener('visibilitychange', sync);
   document.addEventListener('sc:motion', sync);
   document.addEventListener('sc:mode', sync);

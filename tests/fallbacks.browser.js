@@ -95,7 +95,7 @@ async function noScripts({page}) {
 }
 
 async function openingAndMotion({page,host}) {
-  const p=await page({mode:'no-preference',width:390,height:844,href:''});
+  const p=await page({mode:'no-preference',width:390,height:844,href:'',intro:true});
   const ready = async () => {
     await hidden(p,'#intro');
     for (const selector of ['.key-button','.top-contact','#sculpture','#dock','#assistant-button']) {
@@ -165,8 +165,25 @@ async function webgl({page,host}) {
   } finally { await q.close(); }
 }
 
+async function workerFallback({page}) {
+  // Some WebGL2 browsers can only draw on the page, not in a worker.
+  const p=await page({mode:'no-preference',setup:p=>p.addInitScript(()=>{
+    Object.defineProperty(window,'Worker',{configurable:true,value:undefined});
+  })});
+  try {
+    await visible(p,'#sculpture.is-live');
+    await p.setViewportSize({width:1024,height:768});
+    await tick(p);
+    const canvas=p.locator('#sculpture canvas');
+    assert.ok(await canvas.evaluate(c=>c.width>300 && c.width<750 && !!c.getContext('webgl2')));
+    await p.focus('#sculpture');
+    await p.keyboard.press('Enter');
+    await visible(p,'#sculpture.is-live');
+  } finally { await p.close(); }
+}
+
 export default async function fallbacks(run) {
-  for (const test of [offline,noStorageOrWebGL,noScripts,openingAndMotion,webgl]) {
+  for (const test of [offline,noStorageOrWebGL,noScripts,openingAndMotion,webgl,workerFallback]) {
     await test(run);
     console.log('  Checked',test.name);
   }

@@ -199,8 +199,7 @@ async function touchDemos({page,host}) {
         await cdp.detach();
         await p.waitForFunction(src=>document.querySelector('.case-media img').getAttribute('src')===src,project.media[1].src);
         await p.locator('.case-media img').evaluate(img=>img.decode());
-        // Let Chromium finish the synthetic fling before sending a new gesture.
-        await p.waitForTimeout(400);
+        // Back should accept the very next tap after a gallery swipe.
         await hidden(p,'#gallery');
       }
       await p.tap('.case-back');
