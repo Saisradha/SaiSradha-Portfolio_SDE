@@ -1,0 +1,23 @@
+{
+  "name": "saisradha-os",
+  "version": "2.0.0",
+  "type": "module",
+  "private": true,
+  "description": "SaiSradha Chennuri’s interactive engineering portfolio",
+  "scripts": {
+    "render": "node tools/render.js",
+    "start": "node tools/serve.js",
+    "dev": "npm run render && npm start",
+    "build": "npm run render && node tools/export.js",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "npm run build && node tests/browser.mjs",
+    "test:compatibility": "npm run build && node tests/browser.mjs compatibility"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1"
+  }
+}

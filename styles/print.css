@@ -1,0 +1,24 @@
+@page { size: A4; margin: 12mm }
+@media print {
+  :root { color-scheme: light; --bg: #fff; --secondary: #fff; --surface: #fff; --text: #101115; --muted: #42444b; --accent: #234cb5; --line: #d8dae0; --line-strong: #a4a8b2 }
+  html, body { background: white !important; color: #101115; width: auto; overflow: visible !important; margin: 0; padding: 0; scrollbar-gutter: auto !important }
+  #portfolio, #intro, dialog, dialog::backdrop, #toast, .recruiter-nav, .sheet button, .sheet .button,
+  .sheet .icon,.sheet-brand,.sheet h3 .quiet { display: none !important }
+  html #recruiter, html:not([data-recruiter]) #recruiter { display: block; width: auto; max-width: none; margin: 0; padding: 0 }
+  .print-only { display: inline }
+  .sheet { padding: 0; border: 0; box-shadow: none; background: transparent }
+  .sheet-intro, .sheet-title { display: block }
+  .sheet h1 { font-size: 26pt }
+  .sheet-title p { font-size: 12pt; line-height: 1.2 }
+  .sheet-links { display: flex; column-gap: 11pt; row-gap: 1pt; padding-block: 6pt; margin-block: 9pt 14pt }
+  .sheet-links > * { font-size: 8.3pt; display: inline-block; min-height: 0 }
+  .sheet-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 5.5mm }
+  .sheet-columns article { padding-bottom: 5pt; margin-bottom: 6pt }
+  .sheet-columns section + section { margin-top: 10pt }
+  .sheet h2 { font-size: 8.5pt; margin-bottom: 6pt; line-height: 1.3 }
+  .sheet h3, .sheet-project h3 { font-size: 10pt; line-height: 1.2 }
+  .sheet-columns p { font-size: 8.6pt; line-height: 1.31; margin-top: 2pt }
+  .sheet-columns small { color: #3d4c6c; font-size: 8pt; margin-top: 2pt; line-height: 1.25 }
+  .sheet > .print-only { display: block; font-size: 8pt; border-top: 1px solid var(--line); padding-top: 5pt; margin-top: 10pt }
+  .sheet a { text-decoration: none; color: inherit }
+}

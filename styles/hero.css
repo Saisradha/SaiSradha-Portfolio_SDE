@@ -1,0 +1,96 @@
+/* The top bar and dock share the same outer margin. */
+.masthead { position: fixed; inset: 0 0 auto; z-index: 50; transition: background-color .25s, box-shadow .25s }
+.topline { width: auto; margin-inline: var(--gutter); height: var(--top); display: flex; align-items: center; justify-content: space-between }
+.masthead.scrolled { background-color: color-mix(in srgb,var(--bg) 82%,transparent); backdrop-filter: blur(18px) saturate(130%); box-shadow: 0 1px var(--line) }
+.brand { display: inline-grid; align-items: center; min-height: 44px }
+.monogram { width: 52px; height: auto; overflow: visible; color: var(--text) }
+.top-actions { display: flex; align-items: center; gap: 17px }
+.top-contact { height: 41px; background: var(--text); color: var(--bg); padding: 0 18px; font-weight: 580; font-size: 13.5px; gap: 9px }
+.top-contact:hover { background: var(--accent); color: var(--on-accent); transform: translateY(-2px) }
+.key-button { height: 39px; padding-inline: 14px; gap: 4px; color: var(--muted); background: var(--wash); border: 1px solid var(--line); border-radius: 13px }
+.key-button .icon { margin-right: 7px }
+.key-button kbd { font-size: 12px; font-weight: 470; line-height: 20px }
+.recruit-link { gap: 8px; font-size: 13.5px; font-weight: 480; color: color-mix(in srgb,var(--text) 60%,var(--muted)); padding: 10px 6px }
+.recruit-link:hover { color: var(--accent) }
+
+#home {
+  position: relative; display: grid; align-items: center; isolation: isolate; overflow: clip;
+  min-height: max(710px, 100svh); padding-block: calc(var(--top) + 24px) calc(var(--bottom) + var(--dock-h) + 40px);
+}
+.hero-light { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 37% 62% at 74% 49%, rgb(var(--ambient) / 8%), transparent 88%), radial-gradient(ellipse 34% 50% at var(--mx,70%) var(--my,42%), rgb(var(--ambient) / 3.7%), transparent 96%) }
+.hero-body { display: grid; grid-template-columns: 51% 49%; align-items: center; position: relative }
+.hero-copy { position: relative; z-index: 2; width: max-content; max-width: 100% }
+.hello { display: flex; gap: 13px; align-items: center; margin-bottom: clamp(11px,1.7vh,20px); font-size: clamp(18px,1.45vw,24px); letter-spacing: -.032em; line-height: 1.32; color: color-mix(in srgb,var(--text) 77%,var(--muted)); font-weight: 470 }
+.hello span { width: 33px; height: 2px; border-radius: 4px; background: var(--accent) }
+#hero-name { font-size: clamp(76px, min(7.63vw, 12.25svh), 135px); line-height: .964; letter-spacing: -.061em; font-weight: 570; margin-left: -.048em }
+#hero-name > span { display: block; padding: .06em .12em .09em 0; margin-block: -.06em -.09em; overflow: clip }
+#hero-name .name-line { display: block; width: max-content }
+.role { display: flex; gap: 12px; align-items: center; min-height: 1.36em; margin-block: clamp(18px, 2.85svh, 29px) clamp(12px, 1.85svh, 19px); color: var(--accent); font-size: clamp(24px,2.04vw,34px); font-weight: 490; line-height: 1.35; letter-spacing: -.043em }
+.role .icon { width: 1em; height: 1em; stroke-width: 2px }
+.role i { width: 2px; height: .91em; background-color: currentColor; margin-left: -6px; opacity: .77 }
+.lead { max-width: 28.4em; font-size: clamp(16px,1.23vw,20px); line-height: 1.62; letter-spacing: -.008em; color: color-mix(in srgb,var(--muted) 90%, var(--text)) }
+.hero-actions { display: flex; align-items: center; gap: 14px; margin-top: clamp(24px,3.9svh,39px) }
+.hero-actions .button { min-height: clamp(49px,3.75vw,57px); padding-inline: clamp(20px, 1.7vw, 30px); font-size: clamp(14px,1.04vw,16px) }
+.hero-actions .primary { gap: 15px }
+.hero-actions .outline { background: color-mix(in srgb,var(--surface) 54%,transparent); border-color: var(--line-strong) }
+.hero-actions .outline:hover { background: var(--hover); border-color: var(--muted) }
+.hero-meta { display: flex; align-items: center; margin-top: clamp(18px,3.05svh,36px); gap: 21px }
+.socials, .place { display: flex; align-items: center }
+.socials { gap: 6px; margin-left: -9px }
+.socials a { width: 39px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: color-mix(in srgb,var(--text) 67%,var(--muted)); transition: color .2s, transform .22s var(--spring), background .2s }
+.socials a:hover { color: var(--accent); background: var(--wash); transform: translateY(-3px) }
+.place { gap: 7px; white-space: nowrap; position: relative; padding-left: 25px; font-size: 13px; color: var(--muted) }
+.place::before { content: ""; position: absolute; left: 0; height: 18px; width: 1px; background-color: var(--line-strong) }
+.place i { font-style: normal; margin: 0 1px }
+.clock { font-variant-numeric: tabular-nums }
+.place .clock { font-size: 12px; min-width: 9.6ch }
+
+.hero-art {
+  position: absolute; z-index: 1; right: -3.4%; top: 50%; translate: 0 -50%;
+  width: min(53.5%, 74svh); aspect-ratio: 1; display: grid; place-items: center; isolation: isolate;
+}
+.halo { position: absolute; inset: -19%; pointer-events: none; z-index: -2; background: radial-gradient(closest-side, rgb(var(--ambient) / 17%), rgb(var(--ambient) / 5%) 59%, transparent 90%) }
+.orbit-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; stroke: var(--accent); stroke-width: .85; pointer-events: none }
+.track { opacity: .14 }
+.ticks { opacity: .32; stroke-width: 3.5 }
+.orbit-path { stroke-width: .86; stroke: color-mix(in srgb,var(--accent) 25%,transparent) }
+.orbit-path circle, .orbit-point { fill: var(--accent); stroke-width: 0; filter: drop-shadow(0 0 6px var(--accent)) }
+.crosses { opacity: .55; stroke-width: 1.3 }
+#sculpture { position: relative; width: 88%; aspect-ratio: 1; outline-offset: -12px; border-radius: 50%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+#sculpture[role="button"] { cursor: grab; touch-action: pan-y }
+#sculpture[role="button"]:active { cursor: grabbing }
+#sculpture img, #sculpture canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+#sculpture canvas { opacity: 0 }
+#sculpture.is-live canvas { opacity: 1 }
+#sculpture.is-live img { opacity: 0 }
+.drag-hint { position: absolute; display: flex; align-items: center; gap: 8px; bottom: -2.6%; font: 440 11px/1.3 var(--mono); color: var(--subtle); pointer-events: none; letter-spacing: .005em }
+.scroll-cue { position: absolute; bottom: calc(var(--bottom) + 10px); left: var(--gutter); display: inline-flex; align-items: center; gap: 11px; padding-block: 12px; font-size: 13px; color: var(--muted); transition: color .2s }
+.scroll-cue:hover { color: var(--text) }
+
+.dock {
+  position: fixed; z-index: 49; bottom: var(--bottom); left: 50%; translate: -50% 0;
+  display: flex; align-items: center; gap: 4px; height: var(--dock-h); padding: 8px 10px;
+  background: linear-gradient(180deg, var(--wash), transparent 70%), var(--glass);
+  border: 1px solid var(--line); border-radius: 23px; box-shadow: var(--shade), var(--inset);
+  backdrop-filter: blur(26px) saturate(165%); transition: translate .38s var(--ease), opacity .24s;
+}
+.dock.away:not(:focus-within):not(:hover) { translate: -50% calc(105% + var(--bottom)); opacity: 0; pointer-events: none }
+.dock-item { position: relative; display: grid; place-items: center; width: 47px; height: 100%; color: color-mix(in srgb,var(--text) 53%,var(--muted)); border-radius: 15px }
+.dock-item span { width: 44px; aspect-ratio: 1; display: grid; place-items: center; background: transparent; border-radius: 14px; transform-origin: center bottom; transform: translateY(var(--lift, 0)) scale(var(--magnify, 1)); transition: transform .28s var(--spring), color .22s, background-color .24s }
+.dock-item:hover span, .dock-item:focus-visible span { background: var(--surface); color: var(--text) }
+.dock-item:focus-visible span { transform: translateY(-3px) scale(1.16) }
+.dock-item[aria-current] span { color: var(--accent); background: color-mix(in srgb,var(--accent) 13%,var(--surface)) }
+.dock-item::after { content: ""; position: absolute; bottom: -4.7px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); transform: scale(0); transition: transform .3s var(--spring) }
+.dock-item[aria-current]::after { transform: scale(1) }
+.dock-line { width: 1px; height: 28px; margin: 0 6px; background: var(--line-strong) }
+.dock-menu { display: none }
+.dock-item::before { content: attr(data-tip); position: absolute; bottom: calc(100% + 27px); left: 50%; translate: -50% 4px; padding: 7px 12px; white-space: nowrap; font-size: 12px; letter-spacing: 0; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shade); border-radius: 10px; opacity: 0; transition: .16s var(--ease); pointer-events: none }
+@media (hover: hover) { .dock-item:hover::before { opacity: 1; translate: -50% 0 } }
+.dock-item:focus-visible::before { opacity: 1; translate: -50% 0 }
+
+#assistant-button { display: flex; align-items: center; justify-content: center; gap: 11px; position: fixed; z-index: 48; bottom: calc(var(--bottom) + 7px); right: var(--gutter); height: 52px; padding: 6px 17px 6px 7px; border-radius: var(--pill); background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(18px); box-shadow: var(--inset), 0 6px 20px rgb(0 0 0 / 9%); font-size: 13px; font-weight: 530; transition: border-color .21s, transform .24s var(--spring) }
+#assistant-button:hover { border-color: var(--line-strong); transform: translateY(-3px) }
+.assistant-orb { position: relative; display: grid; place-items: center; width: 36px; height: 36px; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 53% 57%, #9edaff 0%, #3c5fd4 27%, #282d79 51%, #414eb2 69%, #8faeff 82%, #e4e8ff 100%); box-shadow: inset 0 0 5px #d4e7ff, 0 0 16px rgb(72 101 239 / 28%) }
+.assistant-orb::before, .assistant-orb::after { content: ""; position: absolute; inset: 14% 1%; border: 1.5px solid #d2e8ff; box-shadow: inset 3px 3px 8px #63c6ff, 0 0 6px #c4abff; transform: rotate(-40deg); border-radius: 41% 56% 36% 62%; filter: blur(.65px) }
+.assistant-orb::after { inset: 7% 14%; transform: rotate(42deg); border-color: #b1a8ff; border-radius: 51% 49% 37% 63%; box-shadow: inset 4px -4px 9px #6c53ed, 0 0 4px #dcaeff }
+.assistant-orb i { width: 24%; height: 23%; background: #fff; border-radius: 50%; filter: blur(2px); box-shadow: 0 0 7px #fff }

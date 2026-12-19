@@ -1,0 +1,139 @@
+/* Native modal windows provide focus containment, Escape and focus restoration. */
+dialog { color: var(--text); font: 400 16px/1.5 var(--body); letter-spacing: -.01em }
+dialog::backdrop { background: rgb(5 7 13 / 65%); backdrop-filter: blur(6px) }
+dialog[open] { animation: panel-in .23s var(--ease) both }
+dialog[open]::backdrop { animation: fade-in .2s var(--ease) both }
+dialog.case-dialog[open],dialog.gallery-dialog[open], #matrix[open] { animation: fade-in .21s var(--ease) }
+@keyframes panel-in { from { opacity: 0; transform: translateY(10px) scale(.985) } }
+@keyframes fade-in { from { opacity: 0 } }
+dialog #toast { bottom: max(env(safe-area-inset-bottom),24px) }
+.panel { width: min(92vw,540px); max-width: calc(100% - 20px); padding: 0; border-radius: 24px; color: var(--text); background: color-mix(in srgb, var(--surface) 53%, var(--bg)); border: 1px solid var(--line-strong); box-shadow: 0 30px 140px #0005, var(--inset); max-height: calc(100dvh - 38px); overscroll-behavior: contain }
+[data-theme="light"] .panel { background: var(--surface) }
+.panel-header { display: flex; gap: 12px; align-items: center; border-bottom: 1px solid var(--line); padding: 15px 19px 15px 23px }
+.panel-header .icon-button { width: 36px; height: 36px }
+.panel-header .icon-button:first-of-type { margin-left: auto }
+.panel-header h2 { font-size: 18px; font-weight: 620; line-height: 1.3; letter-spacing: -.025em }
+.panel-header p { font-size: 12px }
+.menu-items { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 12px }
+.menu-items a,.menu-items button { display: flex; gap: 11px; align-items: center; font-size: 14px; padding: 10px 12px; border-radius: 12px; min-height: 46px; text-align: left }
+.menu-items .icon { color: var(--accent) }
+.menu-items :is(a,button):hover { background: var(--hover) }
+.credential-body { padding: 30px }
+.credential-body h2 { font-size: clamp(26px,3vw,36px); letter-spacing: -.045em; margin: 22px 0 9px }
+.credential-body .tags, .credential-body img { margin-top: 17px }
+.credential-body .note { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 26px; font-size: 13px }
+
+/* Command palette */
+.palette-panel { width: min(92vw,640px); margin: min(15vh,170px) auto auto; overflow: hidden }
+.palette-search { display: flex; align-items: center; gap: 13px; padding: 17px 21px; color: var(--muted); border-bottom: 1px solid var(--line) }
+.palette-search input { min-width: 0; flex: 1; font-size: 17px; color: var(--text); height: 34px; outline: none }
+.palette-search:focus-within { box-shadow: inset 0 -1px 0 color-mix(in srgb,var(--accent) 56%,transparent) }
+.panel input::placeholder { color: var(--subtle); opacity: 1 }
+.palette-search button { font: 12px var(--mono); border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px }
+#palette-results { padding: 9px; min-height: 100px; max-height: min(calc(78dvh - 115px),425px); overflow: auto; scroll-padding-block: 9px; overscroll-behavior: contain }
+#palette-results [role="option"] { width: 100%; min-height: 49px; display: flex; gap: 13px; align-items: center; color: var(--muted); padding: 9px 14px; border-radius: 13px; text-align: left; font-size: 15px; cursor: pointer }
+#palette-results [role="option"] span { font-weight: 500; color: var(--text) }
+#palette-results [role="option"] small { margin-left: auto; font-size: 12px }
+#palette-results [role="option"] .icon:last-child { opacity: 0 }
+#palette-results [aria-selected="true"] { background: color-mix(in srgb, var(--accent) 12%, transparent) }
+#palette-results [aria-selected="true"] .icon { color: var(--accent) }
+#palette-results [aria-selected="true"] .icon:last-child { opacity: 1 }
+.empty-search { padding: 27px; color: var(--muted); font-size: 15px }
+.palette-footer { display: flex; gap: 18px; padding: 13px 22px; border-top: 1px solid var(--line); font: 11px var(--mono); color: var(--muted) }
+.palette-footer span:last-child { margin-left: auto }
+
+/* JARVIS */
+.assistant-panel { position: fixed; inset: auto max(24px,3vw) var(--bottom) auto; margin: 0; width: min(420px,92vw); height: min(640px, calc(100dvh - 62px)); overflow: hidden }
+.assistant-panel[open] { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto }
+.assistant-panel::backdrop { background: #0003; backdrop-filter: none }
+.assistant-panel .panel-header { padding-left: 19px; gap: 10px }
+.assistant-panel .panel-header h2 { font: 580 17px/1.3 var(--display); letter-spacing: -.01em }
+.conversation { overflow: auto; overscroll-behavior: contain; padding: 22px 21px 12px; scroll-padding-block: 12px }
+.greeting h3 { font-size: 24px; margin-bottom: 9px }
+.greeting p { font-size: 14px; line-height: 1.5 }
+.prompts { display: flex; flex-wrap: wrap; gap: 7px; margin: 20px 0 6px }
+.prompts button,.command-chips button { padding: 9px 13px; font-size: 13px; line-height: 1.5; border-radius: 18px; border: 1px solid var(--line); background: var(--wash); text-align: left; transition: .18s }
+.prompts button:hover,.command-chips button:hover { background: var(--hover); color: var(--accent); border-color: var(--line-strong) }
+.message { max-width: 96%; margin-top: 15px; padding: 14px 16px; border-radius: 17px; background: var(--wash); font-size: 14px; color: var(--text); overflow-wrap: anywhere }
+.message p { color: inherit; white-space: pre-wrap; line-height: 1.57 }
+.message.question { padding: 10px 14px; width: fit-content; max-width: 92%; margin-left: auto; border-radius: 17px 17px 4px 17px; background: var(--accent); color: var(--on-accent) }
+.message.reply { border-bottom-left-radius: 4px }
+.message a { display: flex; gap: 12px; align-items: center; padding: 11px; margin-top: 10px; border-radius: 13px; background: var(--secondary); color: var(--accent); border: 1px solid var(--line) }
+.message a:hover { border-color: var(--accent) }
+.message a .icon:last-child { margin-left: auto }
+.message a small { display: block; margin-top: 4px; font-size: 12px; color: var(--muted) }
+.assistant-panel form { display: flex; align-items: center; gap: 7px; margin: 9px 13px 14px; padding: 7px 8px 7px 16px; height: 55px; border-radius: 19px; background: var(--wash); border: 1px solid var(--line); transition: border-color .19s }
+.assistant-panel form:focus-within { border-color: var(--accent) }
+.assistant-panel input { min-width: 0; flex: 1; outline: none; font-size: 16px }
+.assistant-panel form button { width: 38px; height: 38px; border-radius: 14px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center }
+.assistant-panel form button:disabled { background: var(--hover); color: var(--muted) }
+
+/* Local console */
+.terminal-panel { width: min(92vw,810px); height: min(71dvh,545px); border-radius: 20px; overflow: hidden; font: 13px/1.67 var(--mono); letter-spacing: 0 }
+.terminal-panel[open] { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto auto }
+.terminal-panel.maximized { width: calc(100vw - 20px); max-width: none; height: calc(100dvh - 20px); max-height: none }
+.term-bar { padding: 8px 17px; display: flex; align-items: center; justify-content: space-between; gap: 7px; border-bottom: 1px solid var(--line); background: var(--wash) }
+.traffic { display: inline-flex; margin-left: -6px }
+.traffic button { position: relative; isolation: isolate; display: grid; place-items: center; width: 25px; height: 30px; color: #16161a }
+.traffic button::before { position: absolute; content: ""; background: #ff6158; width: 13px; height: 13px; z-index: -1; border-radius: 50% }
+.traffic button:nth-child(2)::before { background: #ffbd3c }
+.traffic button:nth-child(3)::before { background: #2cc84e }
+.traffic .icon { opacity: 0 }
+.traffic:hover .icon, .traffic:focus-within .icon { opacity: 1 }
+.term-bar span { font-size: 12px; display: flex; gap: 9px; align-items: center; color: var(--muted) }
+.term-bar .icon-button { width: 34px; height: 34px; margin-left: 31px }
+.term-log { font-size: inherit; padding: 22px 23px; overflow-y: auto; color: var(--muted); scroll-padding-block: 4px }
+.term-log:focus-visible { outline-offset: -3px }
+.term-row { white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 7px; line-height: 1.65 }
+.term-row b { color: var(--text) }
+.term-row a,.term-row .syntax { color: var(--accent) }
+.term-row .prompt,.term-entry label { color: var(--success) }
+.term-row .unknown { color: var(--error) }
+.term-project { display: inline-flex; align-items: center; gap: 3px }
+.term-row a:hover, .term-help button:hover { text-decoration: underline }
+.term-help { display: flex; flex-wrap: wrap; gap: 0 16px; margin-block: 8px }
+.term-help button { color: var(--secondary-accent); min-height: 31px }
+.command-chips { display: flex; gap: 7px; padding: 10px 18px; overflow-x: auto; scrollbar-width: thin }
+.command-chips button { padding: 6px 13px; font-size: 12px; flex-shrink: 0 }
+.term-entry { display: flex; align-items: center; gap: 13px; padding: 12px 20px; border-top: 1px solid var(--line) }
+.term-entry:focus-within { border-color: color-mix(in srgb,var(--accent) 55%,transparent) }
+.term-entry button { display: grid; place-items: center; min-height: 36px; width: 36px; border-radius: 12px; background: var(--wash) }
+.term-field { flex: 1; min-width: 0; position: relative; font: 14px/1.5 var(--mono); overflow: hidden; letter-spacing: 0 }
+#term-input { outline: none; width: 100%; background: transparent; font: inherit; letter-spacing: 0; font-variant-ligatures: none }
+#term-input.block-cursor { caret-color: transparent }
+.term-field:focus-within .term-caret { display: inline-block; position: absolute; width: .56em; height: 1.1em; top: .22em; background: var(--accent); pointer-events: none; animation: blink 1.2s steps(2,jump-none) infinite }
+.dock-terminal.minimized::after { transform: scale(1); background: var(--success) }
+#matrix { overflow: hidden; background: #000 }
+#matrix canvas { width: 100%; height: 100% }
+#matrix .button { position: absolute; bottom: var(--bottom); left: 50%; transform: translateX(-50%); background: #040908e8; color: #95ffe1; border-color: #66eeccaa }
+
+/* Recruiter view */
+#recruiter { width: min(92vw,1100px); margin: auto; padding: 25px 0 55px }
+.recruiter-nav { display: flex; gap: 9px; align-items: center; margin-bottom: 18px }
+.recruiter-nav .button { font-size: 13px; min-height: 40px; padding-inline: 15px }
+.recruiter-nav > span { margin: 0 auto 0 10px; border-left: 1px solid var(--line-strong); padding-left: 19px; font-size: 13px; color: var(--muted) }
+.sheet { background: var(--secondary); border: 1px solid var(--line); padding: clamp(22px,3.4vw,46px); border-radius: var(--radius); box-shadow: var(--inset) }
+[data-theme="light"] .sheet { background: var(--surface) }
+.sheet-intro,.sheet-title,.sheet-links,.sheet-links > *, .sheet h3,.sheet h3 a { display: flex; align-items: center }
+.sheet-intro { justify-content: space-between; gap: 20px }
+.sheet-title { gap: 21px }
+.sheet-brand { background: var(--wash); padding: 18px 12px; border-radius: 18px }
+.sheet-brand svg { width: 50px }
+.sheet h1 { font-size: clamp(28px,3.2vw,45px); letter-spacing: -.065em }
+.sheet-title p { font-size: clamp(14px,1.25vw,17px); margin-top: 4px; color: var(--accent) }
+.sheet-links { flex-wrap: wrap; gap: 9px 19px; margin-block: 27px 30px; padding-block: 12px; border-block: 1px solid var(--line); color: var(--muted) }
+.sheet-links > * { gap: 6px; font-size: 13px; min-height: 34px }
+.sheet a:not(.primary):hover { color: var(--accent) }
+.sheet-columns { display: grid; grid-template-columns: 1.04fr .96fr; gap: 5% }
+.sheet-columns section + section { margin-top: 25px }
+.sheet-columns h2 { font: 580 12px/1.5 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--accent); margin-bottom: 13px }
+.sheet-columns article { break-inside: avoid; margin-bottom: 13px }
+.sheet h3 { justify-content: space-between; font: 555 15px/1.38 var(--body); letter-spacing: -.013em }
+.sheet h3 a { gap: 6px }
+.sheet h3 .quiet { font: 12px var(--mono); color: var(--muted) }
+.sheet-project { padding-bottom: 12px; border-bottom: 1px solid var(--line) }
+.sheet-project:last-child { border: none; padding-bottom: 0; margin-bottom: 0 }
+.sheet-project h3 { font-size: 17px }
+.sheet-columns p { font-size: 13px; line-height: 1.47; margin-top: 3px }
+.sheet small { font-size: 12px; display: block; margin-top: 4px; color: color-mix(in srgb,var(--muted) 60%,var(--text)) }
+.sheet-skills b { color: var(--text); margin-right: .3em }

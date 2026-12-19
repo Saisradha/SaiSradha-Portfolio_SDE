@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saisradha.vercel.app/sitemap.xml
