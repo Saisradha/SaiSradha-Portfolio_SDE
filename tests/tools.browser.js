@@ -72,6 +72,26 @@ async function palette({page,host}) {
   } finally { await p.close(); }
 }
 
+async function appleShortcuts({page,host}) {
+  // Changing the shortcut alone won't exercise the platform-specific startup path.
+  for (const [platform,width,height] of [['MacIntel',1440,900],['iPhone',390,844],['iPad',768,1024]]) {
+    const p=await page({width,height,setup:p=>p.addInitScript(platform=>{
+      Object.defineProperty(navigator,'platform',{configurable:true,value:platform});
+    },platform)});
+    try {
+      assert.equal(await p.textContent('[data-modifier]'),'⌘');
+      if (platform==='MacIntel') await p.keyboard.press('Meta+k');
+      else await p.tap('.key-button');
+      await focused(p,'#palette-query');
+      await enter(p,'#palette-query','TrailTab');
+      await p.waitForURL(host+'#project/trailtab');
+      await visible(p,'#case-study');
+      await p.click('[data-try]');
+      await visible(p,'.ledger');
+    } finally { await p.close(); }
+  }
+}
+
 async function jarvis({page,host}) {
   const p=await page({width:390,height:844});
   const ask=(text)=>enter(p,'#assistant input',text);
@@ -209,7 +229,7 @@ async function terminal({page,host}) {
 }
 
 export default async function tools(run) {
-  for (const test of [palette,jarvis,terminal]) {
+  for (const test of [palette,appleShortcuts,jarvis,terminal]) {
     await test(run);
     console.log('  Checked',test.name);
   }

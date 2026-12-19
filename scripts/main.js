@@ -50,7 +50,7 @@ document.addEventListener('keydown',event => {
   }
 });
 if (/Mac|iPhone|iPad/.test(navigator.platform)) {
-  $('[data-modifier]').forEach(k => k.textContent = '⌘');
+  $$('[data-modifier]').forEach(k => k.textContent = '⌘');
 }
 mountPanels();
 initTheme();
