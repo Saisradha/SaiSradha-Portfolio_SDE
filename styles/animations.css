@@ -11,6 +11,18 @@
 .opening .brand { opacity: 0 }
 .opening .enter { animation: arrive .58s var(--ease) calc(.94s + var(--order)*.046s) both }
 .opening .hero-art { animation-name: settle-art }
+/* Wait to paint the artwork and glass controls until the intro clears.
+   Any interaction removes .opening and reveals the controls immediately. */
+.opening .hero-light, .opening .top-actions { animation: unveil .32s var(--ease) .9s backwards }
+.opening .dock, .opening #assistant-button { animation: tools-in .35s var(--ease) 1.13s backwards }
+@keyframes unveil {
+  from { visibility: hidden; opacity: 0 }
+  to { visibility: visible; opacity: 1 }
+}
+@keyframes tools-in {
+  from { opacity: 0; visibility: hidden; transform: translateY(10px) }
+  to { opacity: 1; visibility: visible; transform: none }
+}
 @keyframes ink { to { stroke-dashoffset: 0 } }
 @keyframes settle {
   0%,55% { transform: translate(calc(50vw - var(--gutter) - 50%),calc(50svh - var(--top)/2 - 50% - 29px)) scale(2.22) }
@@ -20,7 +32,7 @@
 @keyframes dissolve { from { opacity: 1 } to { opacity: 0 } }
 @keyframes dismiss { 0%,94% { opacity: 1 } 100% { opacity: 0; visibility: hidden } }
 @keyframes arrive { from { opacity: 0; transform: translateY(22px) } to { opacity: 1; transform: translateY(0) } }
-@keyframes settle-art { from { transform: scale(.96) } to { transform: scale(1) } }
+@keyframes settle-art { from { visibility: hidden; transform: scale(.96) } to { visibility: visible; transform: scale(1) } }
 @keyframes blink { 50% { opacity: .15 } }
 @keyframes bob { 0%,100% { transform: translateY(-1px) } 55% { transform: translateY(4px) } }
 @keyframes orbit { to { transform: rotate(1turn) } }

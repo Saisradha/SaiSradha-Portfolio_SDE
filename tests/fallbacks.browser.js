@@ -96,10 +96,16 @@ async function noScripts({page}) {
 
 async function openingAndMotion({page,host}) {
   const p=await page({mode:'no-preference',width:390,height:844,href:''});
+  const ready = async () => {
+    await hidden(p,'#intro');
+    for (const selector of ['.key-button','.top-contact','#sculpture','#dock','#assistant-button']) {
+      assert.ok(await p.isVisible(selector),selector+' should be available as soon as the intro ends');
+    }
+  };
   try {
     await visible(p,'.opening #intro');
     await p.tap('.skip-intro');
-    await hidden(p,'#intro');
+    await ready();
     assert.equal(p.url(),host,'Skipping the intro should leave the page in place');
     await p.reload();
     await hidden(p,'#intro');
@@ -107,10 +113,10 @@ async function openingAndMotion({page,host}) {
     await p.reload();
     await visible(p,'#intro');
     await p.keyboard.press('Escape');
-    await hidden(p,'#intro');
+    await ready();
     await p.evaluate(()=>sessionStorage.removeItem('sc:intro'));
     await p.reload();
-    await hidden(p,'#intro');
+    await ready();
     assert.ok((await p.evaluate(()=>performance.now()))<2400,'Intro should finish within 2 seconds of the boot script');
     await p.waitForFunction(()=>document.getElementById('role-text').textContent==='AI & ML Developer');
     await p.click('footer [data-action="motion"]');
