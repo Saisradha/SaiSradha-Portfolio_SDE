@@ -39,6 +39,7 @@ export const hero = `
 </div>
 <div id="credit"><div id="role-text"><span aria-hidden="true">✦</span> Software Engineer <span aria-hidden="true">/</span> Portfolio</div><h1 id="hero-name">SaiSradha<span class="sr-only"> Chennuri</span></h1></div>
 <canvas id="flight" aria-hidden="true"></canvas>
+<img id="flight-portrait" src="${profile.portrait}" alt="Portrait of ${profile.name}" width="620" height="620" decoding="async">
 <div id="caption" inert><small></small><h2></h2><p></p><div class="flight-tags" aria-hidden="true"></div><a href="#projects">View case study ${icon('arrowUpRight',14)}</a></div>
 <footer id="transport"><div class="loc">Hyderabad, IN<br><time data-clock>IST</time></div>
 <button id="advance"><b>↓</b><span>Scroll to explore</span></button>
