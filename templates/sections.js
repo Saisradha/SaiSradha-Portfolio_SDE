@@ -30,13 +30,19 @@ export const header = `
 export const hero = `
 <section id="home" aria-labelledby="hero-name">
 <div class="hero-light" hidden></div>
-<div id="film">
-<div id="credit"><div id="role-text">Software Engineer</div><h1 id="hero-name">SaiSradha<span class="sr-only"> Chennuri</span></h1></div>
+<div id="film" data-chapter="0">
+<div class="flight-atmosphere" aria-hidden="true">
+  <i></i><i></i><i></i><i></i>
+  <div class="flight-grain"></div>
+  <div class="flight-word"></div>
+  <div class="flight-orbit"><b></b><b></b><b></b><b></b></div>
+</div>
+<div id="credit"><div id="role-text"><span aria-hidden="true">✦</span> Software Engineer <span aria-hidden="true">/</span> Portfolio</div><h1 id="hero-name">SaiSradha<span class="sr-only"> Chennuri</span></h1></div>
 <canvas id="flight" aria-hidden="true"></canvas>
-<div id="caption"><small></small><h2></h2><p></p><a href="#projects">Open project ↗</a></div>
+<div id="caption" inert><small></small><h2></h2><p></p><div class="flight-tags" aria-hidden="true"></div><a href="#projects">View case study ${icon('arrowUpRight',14)}</a></div>
 <footer id="transport"><div class="loc">Hyderabad, IN<br><time data-clock>IST</time></div>
 <button id="advance"><b>↓</b><span>Scroll to explore</span></button>
-<div class="stops"><button aria-label="Introduction"></button><button aria-label="AssessFlow"></button><button aria-label="TrailTab"></button><button aria-label="CleanOS"></button></div></footer>
+<div class="stops" role="group" aria-label="Portfolio chapters"><button class="active" type="button" aria-label="Introduction" aria-current="step">00</button><button type="button" aria-label="AssessFlow">01</button><button type="button" aria-label="TrailTab">02</button><button type="button" aria-label="CleanOS">03</button></div></footer>
 </div></section>`;
 
 export const assistantOrb = '<span class="assistant-orb" aria-hidden="true"><i></i></span>';

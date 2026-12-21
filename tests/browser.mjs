@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { launch } from './harness.js';
 
-const suite = ['layouts','projects','navigation','tools','fallbacks','accessibility'];
+const suite = ['layouts','projects','navigation','tools','fallbacks','accessibility','flight'];
 const requested = process.argv.slice(2);
 const run = await launch();
 const failures = [];

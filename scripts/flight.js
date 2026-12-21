@@ -2,9 +2,18 @@ import * as T from './vendor/three.module.min.js'
 import {RoundedBoxGeometry} from './vendor/RoundedBoxGeometry.js'
 export function scene(){
 const q=s=>document.querySelector(s),canvas=q('#flight'),film=q('#film'),home=q('#home'),caption=q('#caption'),credit=q('#credit'),next=q('#advance'),dots=[...document.querySelectorAll('.stops button')]
-const projects=[['AssessFlow','Create assessments, run timed tests and review student results.'],['TrailTab','Track shared travel expenses and settle up with friends.'],['CleanOS','A television interface designed for remote navigation.']]
+const projects=[
+  ['AssessFlow','Campus assessment software, from the question bank to the results dashboard.','ASSESS',['Next.js','Prisma','PostgreSQL']],
+  ['TrailTab','A trip ledger that tracks expenses, splits and what everyone still owes.','TRAIL',['Express','MongoDB','REST API']],
+  ['CleanOS','A cleaner TV launcher that puts favourite apps and inputs a few clicks away.','CLEAN',['webOS','TypeScript','Remote-first']]
+]
+const atmosphere=q('.flight-atmosphere'),palettes=[...atmosphere.querySelectorAll(':scope > i')]
+const word=q('.flight-word'),orbit=q('.flight-orbit'),tags=q('.flight-tags'),tag=document.createElement('span')
+let inView=true
 let gpu
 try{if(canvas.getContext('webgl2',{alpha:true,antialias:true}))gpu=new T.WebGLRenderer({canvas,alpha:true,antialias:true})}catch{}
+if(gpu)canvas.dataset.renderer='webgl'
+else canvas.dataset.renderer='still'
 const scene3=new T.Scene(),camera=new T.PerspectiveCamera(33,1,.1,80),rig=new T.Group(),lid=new T.Group(),base=new T.Group(),pi=Math.PI
 scene3.add(rig);rig.add(base,lid);camera.position.z=12
 function texture(w,h,paint){
@@ -70,25 +79,31 @@ const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>clamp(x)**2*(3-2*clamp(x)),mix=
 function queue(){if(!frame)frame=requestAnimationFrame(update)}
 function resize(){
 w=film.clientWidth;h=film.clientHeight;if(!w||!h){document.body.classList.remove('in-film');return}
-aspect=w/h;camera.aspect=aspect;camera.updateProjectionMatrix()
+aspect=w/h;lastFallback=-1;camera.aspect=aspect;camera.updateProjectionMatrix()
 gpu?.setPixelRatio(Math.min(2,devicePixelRatio,1900/w));gpu?.setSize(w,h,false)
 scroll()
 }
 function scroll(){
 if(!h||!home.offsetHeight)return
 const rect=home.getBoundingClientRect()
+inView=rect.bottom>0&&rect.top<h
 aim=3*clamp(-rect.top/(rect.height-h))
 document.body.classList.toggle('in-film',rect.bottom>h*.8&&rect.width>0)
 still=document.documentElement.dataset.motion==='reduced'
 queue()
 }
 function update(){
-frame=0;if(!w||!h)return
+frame=0;if(!w||!h||!inView||document.documentElement.hasAttribute('data-recruiter'))return
 p+=still?Math.round(aim)-p:(aim-p)*.17
 u+=((still?0:mx)-u)*.13;v+=((still?0:my)-v)*.13
-const mobile=aspect<=1,open=ease(p),index=Math.round(p),d=p-index,swing=Math.sin(pi*2*d),sweep=Math.sin(pi*d)**2,side=mobile?0:1
+const mobile=aspect<=1,open=ease(p),index=Math.round(clamp(p/3)*3),d=p-index,swing=Math.sin(pi*2*d),sweep=Math.sin(pi*d)**2,side=mobile?0:1
 const scale0=Math.min(aspect*(mobile?.91:.56),mobile?.78:.716),scale1=Math.min(aspect*(mobile?.95:.565),1.21)
-const k=mix(scale0,scale1,open)*(1-.19*sweep)
+// Each project has a full-bleed colour field, blended over the scroll handoff.
+palettes.forEach((layer,i)=>{layer.style.opacity=String(1-ease(Math.abs(p-i)))})
+orbit.style.transform='translate3d('+((side?open*11:0)+u*2)+'%, '+(v*3)+'%,0) rotate('+((p*19)+u*6)+'deg)'
+word.style.opacity=index?.16*ease((.5-Math.abs(d))*3):0
+word.style.transform='translate(-50%,-50%) translateX('+(-d*8)+'%)'
+const k=mix(scale0,scale1,open)*(1-.17*sweep)
 rig.scale.setScalar(k)
 rig.position.set(1.35*aspect*open*side,mix(mobile?-.55:-1.08,mobile?-1.35:-.32,open)+sweep*.17,0)
 rig.rotation.order='YXZ'
@@ -97,10 +112,17 @@ lid.rotation.x=mix(.28,-.145,ease(p*1.65))+sweep*(p<1?.4:.12)
 floor.position.x=rig.position.x;floor.position.y=rig.position.y-1.86*k-.17;floor.scale.x=k;floor.material.opacity=.65-.3*sweep
 if(index!==last){
 last=index
-dots.forEach((b,i)=>b.classList.toggle('active',i===index))
+film.dataset.chapter=String(index)
+dots.forEach((b,i)=>{
+  b.classList.toggle('active',i===index)
+  if(i===index)b.setAttribute('aria-current','step')
+  else b.removeAttribute('aria-current')
+})
+caption.inert=!index
+word.textContent=projects[index-1]?.[2]||''
 next.querySelector('span').textContent=index===3?'All projects':index?'Next project':'Scroll to explore'
 display.material.map=textures[index]
-if(index){let [title,desc]=projects[index-1];q('#caption small').textContent='SELECTED WORK   /   0'+index+' — 03';q('#caption h2').textContent=title;q('#caption p').textContent=desc;q('#caption a').href='#project/'+title.toLowerCase()}
+if(index){let [title,desc,,stack]=projects[index-1];tags.replaceChildren(...stack.map(tool=>{const el=tag.cloneNode();el.textContent=tool;return el}));q('#caption small').textContent='SELECTED WORK   /   0'+index+' — 03';q('#caption h2').textContent=title;q('#caption p').textContent=desc;q('#caption a').href='#project/'+title.toLowerCase()}
 }
 credit.style.opacity=1-ease(p*1.9);credit.style.transform='translateY('+(-open*80)+'%) scale('+(1+.56*open)+')'
 caption.style.visibility=index?'visible':'hidden';caption.style.opacity=index?ease((.5-Math.abs(d))*3):0;caption.style.transform='translateY('+(-50-d*50)+'%)'
@@ -115,7 +137,7 @@ if(!still&&(Math.abs(p-aim)+Math.abs(u-mx)+Math.abs(v-my)>.0005))queue()
 }
 function go(i){if(i>3){location.hash='projects';return}window.scrollTo({top:scrollY+home.getBoundingClientRect().top+(home.offsetHeight-h)*i/3,behavior:still?'instant':'smooth'})}
 dots.forEach((b,i)=>b.onclick=()=>go(i));next.onclick=()=>go(last+1)
-film.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/w-.5;my=e.clientY/h-.5;queue()}})
+film.addEventListener('pointermove',e=>{if(!still&&e.pointerType==='mouse'){mx=e.clientX/w-.5;my=e.clientY/h-.5;queue()}})
 film.onpointerleave=()=>{mx=my=0;queue()}
 window.addEventListener('scroll',scroll,{passive:true})
 document.addEventListener('sc:motion',scroll)

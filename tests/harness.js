@@ -58,7 +58,7 @@ export async function launch() {
     const driver = { chromium, firefox, webkit }[engine];
     if (!driver) throw Error('Unknown TEST_ENGINE');
     browser = await driver.launch(engine === 'chromium' ? {
-      channel: process.env.CHROME_CHANNEL || 'chrome', headless:true,
+      ...(process.env.CHROME_EXECUTABLE ? {executablePath:process.env.CHROME_EXECUTABLE} : {channel:process.env.CHROME_CHANNEL || 'chrome'}), headless:true,
       args:['--enable-unsafe-swiftshader','--force-color-profile=srgb'],
     } : { headless:true });
     console.log('Testing the static export on', engine, browser.version());
