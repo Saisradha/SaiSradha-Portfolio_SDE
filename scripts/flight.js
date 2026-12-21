@@ -42,8 +42,19 @@ const sets=colors.map((color,i)=>{
   const set=new T.Group(),sculpture=new T.Group(),panels=new T.Group()
   rig.add(set);set.add(sculpture,panels)
   const face=metal(color,.63,.25), rim=metal(color,.8,.18), ink=metal(0x152137,.45,.32)
-  const shapes=[()=>new T.TorusKnotGeometry(1.16,.31,96,12,2,3),()=>new T.IcosahedronGeometry(1.32,0),()=>new T.OctahedronGeometry(1.28),()=>new T.DodecahedronGeometry(1.27),()=>new T.TorusGeometry(1.04,.35,12,72)]
-  const core=add(sculpture,shapes[i](),face,0,0,.4);core.rotation.x=.35
+  const shapes=[null,()=>new T.IcosahedronGeometry(1.32,0),()=>new T.OctahedronGeometry(1.28),()=>new T.DodecahedronGeometry(1.27),()=>new T.TorusGeometry(1.04,.35,12,72)]
+  const core=i?add(sculpture,shapes[i](),face,0,0,.4):new T.Group();
+  if(!i){
+    sculpture.add(core);
+    // A paired, asymmetrical oval sculpture replaces only the opening knot.
+    const silver=metal(0xc9d6e7,.91,.19);
+    for(const [j,material] of [face,silver].entries()){
+      const ring=add(core,new T.TorusGeometry(1.26,j?.19:.27,24,128),material,j?.26:-.24,j?.07:-.08,j?.14:-.04);
+      ring.scale.set(j?.82:.94,j?1.14:.99,1);
+      ring.rotation.set(j?-.46:.73,j?.80:-.29,j?.61:-.48);
+    }
+  }
+  core.rotation.x=.35
   const petals=[]
   const stages=i===1?['Plan','Design','Build','Review','Test','Release']:null
   stages?.forEach((name,n)=>{
