@@ -1,6 +1,27 @@
 import assert from 'node:assert/strict';
 
+async function verifyHomePortrait(page) {
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    const p = await page({ width, height, mode: 'reduce' });
+    try {
+      const portrait = p.locator('#flight-portrait');
+      await portrait.waitFor({ state: 'visible' });
+      await p.waitForFunction(() => {
+        const img = document.querySelector('#flight-portrait');
+        return img.complete && img.naturalWidth > 0;
+      });
+      assert.equal(await portrait.getAttribute('alt'), 'Portrait of SaiSradha Chennuri');
+      await p.locator('.stops [aria-label="AutoGenesis"]').click();
+      await p.waitForFunction(() => document.querySelector('#film').dataset.chapter === '1');
+      assert.equal(await portrait.isVisible(), false, 'opening portrait should not cover a project');
+      await p.locator('.stops [aria-label="Introduction"]').click();
+      await portrait.waitFor({ state: 'visible' });
+    } finally { await p.close(); }
+  }
+}
+
 export default async ({page}) => {
+  await verifyHomePortrait(page);
   for (const [width,height] of [[1440,900],[390,844]]) {
     const p=await page({width,height,theme:'light',mode:'reduce'});
     const chapter=i=>p.waitForFunction(n=>document.querySelector('#film').dataset.chapter===String(n),i);
