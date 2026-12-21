@@ -31,7 +31,7 @@ export function localAnswer(input) {
       [{ title: resumeLabel, href: links.resume, glyph: 'fileText' }]);
   }
   if (match(/\b(hire|contact|email|e mail|reach|phone|call|connect with|recruit|message him)\b/)) {
-    return answer(`Email ${profile.name} at ${profile.email} or call ${profile.phone}. You can also reach him on LinkedIn.`,
+    return answer(`Email ${profile.name} at ${profile.email} or reach him on LinkedIn.`,
       [{ title:'Write an email',href:links.email,glyph:'mail' },{ title:'LinkedIn',href:links.linkedin,glyph:'linkedin' },section('Contact details','contact')]);
   }
   const project = projects.find(p => flat.includes(p.id) || flat.includes(normalize(p.name).replaceAll(' ',''))) ||

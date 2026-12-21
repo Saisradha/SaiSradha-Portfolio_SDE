@@ -146,7 +146,7 @@ async function recruiter({page,host}) {
     await visible(p,'#overview');
     await hidden(p,'#portfolio');
     await checkLink(p,'.sheet-intro a',links.resume);
-    assert.deepEqual(await listed(p,'.sheet-links a','href'),[links.email,links.phone,links.github,links.linkedin]);
+    assert.deepEqual(await listed(p,'.sheet-links a','href'),[links.email,links.github,links.linkedin]);
     await p.click('.recruiter-nav [data-action="share"]');
     assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),host+'?mode=recruiter');
     await p.click('.sheet-links [data-action="email"]');

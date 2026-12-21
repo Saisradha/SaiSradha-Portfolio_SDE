@@ -12,7 +12,6 @@ export const profile = {
   location: 'Hyderabad, India',
   timeZone: 'Asia/Kolkata',
   email: 'saisradha888@gmail.com',
-  phone: '+91 7981599968',
   github: 'Saisradha',
   linkedin: 'https://linkedin.com/in/saisradha',
   creativeUrl: 'https://sradha-portfolio.vercel.app/',
@@ -25,7 +24,6 @@ export const links = {
   github: 'https://github.com/' + profile.github,
   linkedin: profile.linkedin,
   email: 'mailto:' + profile.email,
-  phone: 'tel:' + profile.phone.replaceAll(' ', ''),
   resume: profile.resume || 'mailto:' + profile.email + '?subject=' + encodeURIComponent('Request for your resume') +
     '&body=' + encodeURIComponent('Hi ' + profile.first + ',\n\nCould you share your latest resume with me?\n\nThank you!'),
 };

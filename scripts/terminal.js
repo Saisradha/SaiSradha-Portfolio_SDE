@@ -18,7 +18,7 @@ const output = new Map([
   ['experience', () => experience.map(x=>`<b>${x.date}</b>  ${x.title} · ${e(x.org)}`).join('\n')],
   ['education', () => education.map(x=>`<b>${x.date}</b>  ${e(x.title)} · ${x.school} · ${x.score}`).join('\n')],
   ['certifications', () => credentials.map(c=>`${e(c.title)} · ${c.issuer}`).join('\n')],
-  ['contact', () => `${email} · <a href="${links.phone}">${profile.phone}</a>\n<a href="#contact">Contact options →</a>`],
+  ['contact', () => `${email} · <a href="${links.linkedin}" ${external}>LinkedIn</a>\n<a href="#contact">Contact options →</a>`],
   ['email', () => email],
   ['github', () => `<a href="${links.github}" ${external}>${links.github} ↗</a>`],
   ['linkedin', () => `<a href="${links.linkedin}" ${external}>${links.linkedin} ↗</a>`],

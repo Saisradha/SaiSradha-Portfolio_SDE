@@ -23,7 +23,6 @@ export const recruiter = `
       <div class="sheet-links">
         <span>${icon('mapPin',15)}${profile.location}</span>
         <a href="${links.email}">${icon('mail',15)}${profile.email}</a>
-        <a href="${links.phone}">${icon('phone',15)}${profile.phone}</a>
         <a href="${links.github}" ${external}>${icon('github',15)}GitHub<span class="print-only"> /${profile.github}</span></a>
         <a href="${links.linkedin}" ${external}>${icon('linkedin',15)}LinkedIn<span class="print-only"> /in/${profile.linkedin.split('/').at(-1)}</span></a>
         <button data-action="email" class="text-link">Copy email</button>
