@@ -41,7 +41,7 @@ body.in-film .masthead,body.in-film .masthead.scrolled{background:transparent;bo
 #flight.still-screen{width:min(48vw,69vh);height:auto;aspect-ratio:5/3;border:7px solid #121520;border-radius:12px;box-shadow:0 25px 40px #18399450;transform:translate(-50%,-50%);background-size:cover}@media(max-aspect-ratio:1/1){#flight.still-screen{width:min(85vw,65vh);left:50%!important}}@media(min-aspect-ratio:1/1){#credit{top:max(10svh,72px)}#hero-name{font-size:min(18.7vw,27vh)}}
 
 /* Flight chapters: colour fields, an orbit around the product, and a compact nav. */
-#home{height:400svh}
+#home{height:500svh}
 #film{isolation:isolate;background:#e7e3db;color:#fbf7ef;--chapter-ink:#fbf7ef;--chapter-line:#ffffff4d}
 #film[data-chapter="0"]{--chapter-ink:#27271d;--chapter-line:#28251f52;color:var(--chapter-ink)}
 [data-theme=dark] #film{background:#161b20}
@@ -51,9 +51,10 @@ body.in-film .masthead,body.in-film .masthead.scrolled{background:transparent;bo
 .flight-atmosphere>i{opacity:0}
 .flight-atmosphere>i:first-child{opacity:1;background:radial-gradient(ellipse at 53% 59%,#fffbec 3%,transparent 52%),linear-gradient(145deg,#efebe0,#d2c9b6 90%)}
 [data-theme=dark] .flight-atmosphere>i:first-child{background:radial-gradient(ellipse at 55% 52%,#465164,#21242b 64%,#121418)}
-.flight-atmosphere>i:nth-child(2){background:radial-gradient(ellipse at 71% 50%,#b56b4a 0,transparent 55%),linear-gradient(135deg,#321913,#783420 60%,#491f1a)}
-.flight-atmosphere>i:nth-child(3){background:radial-gradient(ellipse at 67% 54%,#467a56 0,transparent 59%),linear-gradient(135deg,#102920,#295945 65%,#173a2b)}
-.flight-atmosphere>i:nth-child(4){background:radial-gradient(ellipse at 67% 46%,#6a65a8 0,transparent 57%),linear-gradient(135deg,#211a3d,#403876 70%,#2c244c)}
+.flight-atmosphere>i:nth-child(2){background:radial-gradient(ellipse at 67% 51%,#455fa4 0,transparent 58%),linear-gradient(135deg,#101832,#243b69 65%,#19213c)}
+.flight-atmosphere>i:nth-child(3){background:radial-gradient(ellipse at 71% 50%,#b56b4a 0,transparent 55%),linear-gradient(135deg,#321913,#783420 60%,#491f1a)}
+.flight-atmosphere>i:nth-child(4){background:radial-gradient(ellipse at 67% 54%,#467a56 0,transparent 59%),linear-gradient(135deg,#102920,#295945 65%,#173a2b)}
+.flight-atmosphere>i:nth-child(5){background:radial-gradient(ellipse at 67% 46%,#6a65a8 0,transparent 57%),linear-gradient(135deg,#211a3d,#403876 70%,#2c244c)}
 .flight-grain{opacity:.16;background-image:radial-gradient(circle at center,currentColor .45px,transparent .8px);background-size:5px 5px;mask-image:radial-gradient(ellipse,#0000 8%,#000 90%)}
 .flight-word{position:absolute;left:50%;top:51%;white-space:nowrap;font:800 clamp(7rem,24vw,28rem)/.8 var(--body);letter-spacing:-.11em;color:#fff;opacity:0}
 .flight-orbit{position:absolute;width:min(64vw,68svh);aspect-ratio:1;top:17%;left:calc(50% - min(32vw,34svh));border:1px solid var(--chapter-line);border-radius:50%;opacity:.5}
@@ -90,3 +91,7 @@ body.in-film .bookmarks a:hover{background:var(--wash)}
 @media(max-height:600px){.flight-tags{display:none}}
 @media(prefers-reduced-motion:reduce){.flight-orbit,.flight-word{display:none}}
 [data-motion=reduced] :is(.flight-orbit,.flight-word){display:none}
+
+/* Perspective floor ties each project sculpture and floating panel into a room. */
+.flight-orbit::after{content:"";position:absolute;inset:55% -12% -40%;opacity:.32;background:repeating-linear-gradient(90deg,transparent 0 11%,var(--chapter-line) 11% 11.2%),repeating-linear-gradient(0deg,transparent 0 13%,var(--chapter-line) 13% 13.4%);transform:perspective(270px) rotateX(57deg);mask-image:radial-gradient(ellipse,black 18%,transparent 72%);pointer-events:none}
+#flight.still-intro{border:0;border-radius:0;box-shadow:none;background-size:contain;background-repeat:no-repeat;background-position:center;width:min(32vw,250px)}

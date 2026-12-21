@@ -32,7 +32,7 @@ export const hero = `
 <div class="hero-light" hidden></div>
 <div id="film" data-chapter="0">
 <div class="flight-atmosphere" aria-hidden="true">
-  <i></i><i></i><i></i><i></i>
+  <i></i><i></i><i></i><i></i><i></i>
   <div class="flight-grain"></div>
   <div class="flight-word"></div>
   <div class="flight-orbit"><b></b><b></b><b></b><b></b></div>
@@ -42,7 +42,7 @@ export const hero = `
 <div id="caption" inert><small></small><h2></h2><p></p><div class="flight-tags" aria-hidden="true"></div><a href="#projects">View case study ${icon('arrowUpRight',14)}</a></div>
 <footer id="transport"><div class="loc">Hyderabad, IN<br><time data-clock>IST</time></div>
 <button id="advance"><b>↓</b><span>Scroll to explore</span></button>
-<div class="stops" role="group" aria-label="Portfolio chapters"><button class="active" type="button" aria-label="Introduction" aria-current="step">00</button><button type="button" aria-label="AssessFlow">01</button><button type="button" aria-label="TrailTab">02</button><button type="button" aria-label="CleanOS">03</button></div></footer>
+<div class="stops" role="group" aria-label="Portfolio chapters"><button class="active" type="button" aria-label="Introduction" aria-current="step">00</button><button type="button" aria-label="AutoGenesis">01</button><button type="button" aria-label="AssessFlow">02</button><button type="button" aria-label="TrailTab">03</button><button type="button" aria-label="CleanOS">04</button></div></footer>
 </div></section>`;
 
 export const assistantOrb = '<span class="assistant-orb" aria-hidden="true"><i></i></span>';
