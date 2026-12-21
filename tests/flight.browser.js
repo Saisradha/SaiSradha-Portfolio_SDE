@@ -73,7 +73,38 @@ async function verifyOpeningScene(page) {
   } finally { await fallback.close(); }
 }
 
+async function verifyAlternatingLayout(page) {
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    const p = await page({ width, height, mode: 'reduce', setup: p => p.addInitScript(() => {
+      const getContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+        return kind === 'webgl2' ? null : getContext.call(this, kind, ...args);
+      };
+    }) });
+    try {
+      await waitForProjectArt(p);
+      const names = ['AutoGenesis', 'AssessFlow', 'TrailTab', 'CleanOS'];
+      for (const [i, name] of names.entries()) {
+        await p.locator('.stops').getByRole('button', { name, exact: true }).click();
+        await p.waitForFunction(n => Number(document.querySelector('#film').dataset.chapter) === n, i + 1);
+        const { copy, screen } = await p.evaluate(() => ({
+          copy: document.querySelector('#caption').getBoundingClientRect().toJSON(),
+          screen: document.querySelector('#flight').getBoundingClientRect().toJSON(),
+        }));
+        if (width > height) {
+          assert.ok(i % 2 === 0 ? copy.right <= screen.left : screen.right <= copy.left,
+            name + ': screenshot and text should be on opposite sides');
+        } else {
+          assert.ok(Math.abs(copy.x + copy.width / 2 - width / 2) <= 2, name + ': mobile copy stays centered');
+          assert.ok(copy.bottom <= screen.top + 1, name + ': screenshot stays below the mobile copy');
+        }
+      }
+    } finally { await p.close(); }
+  }
+}
+
 export default async ({page}) => {
+  await verifyAlternatingLayout(page);
   await verifyOpeningScene(page);
   await verifyHomePortrait(page);
   for (const [width,height] of [[1440,900],[390,844]]) {
