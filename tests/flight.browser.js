@@ -20,7 +20,61 @@ async function verifyHomePortrait(page) {
   }
 }
 
+// These checks exercise the loaded-art fallback. A click while an image is
+// still loading is a separate known race in the production scene.
+async function waitForProjectArt(page) {
+  await page.waitForFunction(() => Boolean(document.querySelector('#flight').dataset.renderer));
+  await page.evaluate(async () => {
+    const files = ['autogenesis', 'assessflow', 'trailtab', 'cleanos'];
+    await Promise.all(files.map(async name => {
+      const img = new Image();
+      img.src = 'assets/projects/' + name + '.webp';
+      await img.decode();
+    }));
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+}
+
+async function verifyOpeningScene(page) {
+  const p = await page({ width: 1440, height: 900, mode: 'reduce' });
+  try {
+    const webGLAvailable = await p.evaluate(() => {
+      const context = document.createElement('canvas').getContext('webgl2', { alpha: true, antialias: true });
+      if (!context) return false;
+      context.getExtension('WEBGL_lose_context')?.loseContext();
+      return true;
+    });
+    await p.waitForFunction(() => Boolean(document.querySelector('#flight').dataset.renderer));
+    assert.equal(await p.locator('#flight').getAttribute('data-renderer'), webGLAvailable ? 'webgl' : 'still');
+    assert.equal(await p.locator('#flight').getAttribute('aria-hidden'), 'true');
+  } finally { await p.close(); }
+
+  const fallback = await page({ width: 390, height: 844, mode: 'reduce', setup: p => p.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+      return kind === 'webgl2' ? null : getContext.call(this, kind, ...args);
+    };
+  }) });
+  try {
+    await fallback.waitForFunction(() => {
+      const canvas = document.querySelector('#flight');
+      return canvas.dataset.renderer === 'still' && canvas.classList.contains('still-intro') &&
+        canvas.style.backgroundImage.includes('assets/icons/sc.svg');
+    });
+    await waitForProjectArt(fallback);
+    await fallback.locator('.stops [aria-label="AutoGenesis"]').click();
+    await fallback.waitForFunction(() => {
+      const canvas = document.querySelector('#flight');
+      return document.querySelector('#film').dataset.chapter === '1' &&
+        !canvas.classList.contains('still-intro') && canvas.style.backgroundImage.includes('autogenesis.webp');
+    });
+    await fallback.locator('.stops [aria-label="Introduction"]').click();
+    await fallback.waitForFunction(() => document.querySelector('#flight').classList.contains('still-intro'));
+  } finally { await fallback.close(); }
+}
+
 export default async ({page}) => {
+  await verifyOpeningScene(page);
   await verifyHomePortrait(page);
   for (const [width,height] of [[1440,900],[390,844]]) {
     const p=await page({width,height,theme:'light',mode:'reduce'});
@@ -51,6 +105,7 @@ export default async ({page}) => {
       return kind==='webgl2' ? null : get.call(this,kind,...args);
     };
   })});
+  await waitForProjectArt(fallback);
   await fallback.locator('.stops [aria-label="CleanOS"]').click();
   await fallback.waitForFunction(()=>document.querySelector('#film').dataset.chapter==='4');
   assert.equal(await fallback.locator('#flight').getAttribute('data-renderer'),'still');
