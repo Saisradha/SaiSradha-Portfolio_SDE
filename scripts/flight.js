@@ -106,9 +106,10 @@ palettes.forEach((layer,i)=>{layer.style.opacity=String(1-ease(Math.abs(p-i)))})
 orbit.style.transform='translate3d('+((side?open*11:0)+u*2)+'%, '+(v*3)+'%,0) rotate('+((p*19)+u*6)+'deg)'
 word.style.opacity=index?.16*ease((.5-Math.abs(d))*3):0
 word.style.transform='translate(-50%,-50%) translateX('+(-d*8)+'%)'
+const mirrored=index>0&&index%2===0&&!mobile;
 const k=mix(scale0,scale1,open)*(1-.15*sweep)
 rig.scale.setScalar(k)
-rig.position.set(1.35*aspect*open*side,mix(mobile?-.82:-.9,mobile?-1.24:-.17,open)+sweep*.13,0)
+rig.position.set((mirrored?-1:1)*1.35*aspect*open*side,mix(mobile?-.82:-.9,mobile?-1.24:-.17,open)+sweep*.13,0)
 sets.forEach(({set,sculpture,core,panels,petals},i)=>{
   set.visible=i===index
   if(!set.visible)return
@@ -126,6 +127,7 @@ floor.position.x=rig.position.x;floor.position.y=rig.position.y-1.86*k-.17;floor
 if(index!==last){
 last=index
 film.dataset.chapter=String(index)
+film.dataset.side=index>0&&index%2===0?'right':'left'
 dots.forEach((b,i)=>{
   b.classList.toggle('active',i===index)
   if(i===index)b.setAttribute('aria-current','step')
@@ -143,7 +145,7 @@ else if(lastFallback!==index){
 lastFallback=index;canvas.classList.add('still-screen')
 canvas.style.backgroundImage=index?'url("'+textures[index].image.src+'")':'url("assets/icons/sc.svg")'
 canvas.classList.toggle('still-intro',!index)
-canvas.style.left=mobile||!index?'50%':'70%'
+canvas.style.left=mobile||!index?'50%':mirrored?'30%':'70%'
 canvas.style.top=mobile?'63%':index?'50%':'65%'
 }
 if(!still&&(Math.abs(p-aim)+Math.abs(u-mx)+Math.abs(v-my)>.0005))queue()
