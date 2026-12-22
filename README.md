@@ -44,6 +44,17 @@ The Playwright tests open a temporary loopback server and close it after the run
 
 The original Matrix shortcut and Konami sequence are still available.
 
+### Verify the 3D opening and project chapters
+
+For a focused check that does not run the entire browser suite, build the portfolio and run the flight tests:
+
+```sh
+npm run build
+node tests/browser.mjs flight
+```
+
+Use `CHROME_EXECUTABLE` to point the harness at a Chromium-compatible executable if Chrome is not installed. The test covers the opening portrait, chapter navigation, alternating desktop layouts, stacked mobile layouts, reduced motion and the still-image fallback when WebGL is unavailable. The fallback should update the selected chapter even if its artwork has not finished loading; a late image must not replace a newer chapter. No real GitHub requests or external contact actions are performed by this test.
+
 ## Projects
 
 | Case study | Public source | Interactive preview |
