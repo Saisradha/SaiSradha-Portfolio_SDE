@@ -20,8 +20,7 @@ async function verifyHomePortrait(page) {
   }
 }
 
-// These checks exercise the loaded-art fallback. A click while an image is
-// still loading is a separate known race in the production scene.
+// These checks exercise the loaded-art fallback.
 async function waitForProjectArt(page) {
   await page.waitForFunction(() => Boolean(document.querySelector('#flight').dataset.renderer));
   await page.evaluate(async () => {
@@ -73,6 +72,45 @@ async function verifyOpeningScene(page) {
   } finally { await fallback.close(); }
 }
 
+async function verifySlowArtFallback(page) {
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  let intercepted = false;
+  const p = await page({ width: 390, height: 844, mode: 'reduce', waitUntil: 'domcontentloaded', setup: async p => {
+    await p.addInitScript(() => {
+      const get = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+        return kind === 'webgl2' ? null : get.call(this, kind, ...args);
+      };
+    });
+    await p.route('**/assets/projects/autogenesis.webp', async route => {
+      intercepted = true;
+      await pending;
+      await route.continue();
+    });
+  } });
+  try {
+    await p.waitForFunction(() => document.querySelector('#flight').dataset.renderer === 'still');
+    assert.ok(intercepted, 'project image must still be loading');
+    await p.locator('.stops [aria-label="AutoGenesis"]').click();
+    await p.waitForFunction(() => {
+      const canvas = document.querySelector('#flight');
+      return document.querySelector('#film').dataset.chapter === '1' &&
+        !canvas.classList.contains('still-intro') && canvas.style.backgroundImage.includes('autogenesis.webp');
+    });
+    await p.locator('.stops [aria-label="CleanOS"]').click();
+    await p.waitForFunction(() => document.querySelector('#film').dataset.chapter === '4' &&
+      document.querySelector('#flight').style.backgroundImage.includes('cleanos.webp'));
+    release();
+    await waitForProjectArt(p);
+    assert.match(await p.locator('#flight').evaluate(c => c.style.backgroundImage), /cleanos\.webp/,
+      'a late image must not replace the selected project');
+  } finally {
+    release();
+    await p.close();
+  }
+}
+
 async function verifyAlternatingLayout(page) {
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     const p = await page({ width, height, mode: 'reduce', setup: p => p.addInitScript(() => {
@@ -106,6 +144,7 @@ async function verifyAlternatingLayout(page) {
 export default async ({page}) => {
   await verifyAlternatingLayout(page);
   await verifyOpeningScene(page);
+  await verifySlowArtFallback(page);
   await verifyHomePortrait(page);
   for (const [width,height] of [[1440,900],[390,844]]) {
     const p=await page({width,height,theme:'light',mode:'reduce'});

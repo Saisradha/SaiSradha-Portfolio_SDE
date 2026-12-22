@@ -31,7 +31,8 @@ const metal=(color,m=.8,r=.26)=>new T.MeshStandardMaterial({color,metalness:m,ro
 function add(group,g,m,x,y,z){const obj=new T.Mesh(g,m);group.add(obj);obj.position.set(x,y,z);return obj}
 function panel(g,w,h,map,x,y,z){return add(g,new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,transparent:true}),x,y,z)}
 const colors=[0xc79d62,0x9bb9ff,0xf7ad85,0x99d2a5,0xcbbdff]
-const textures=[null,...projects.map(([title])=>{const t=new T.TextureLoader().load('assets/projects/'+title.toLowerCase()+'.webp',()=>queue());t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t})]
+const projectArt=projects.map(([title])=>'assets/projects/'+title.toLowerCase()+'.webp')
+const textures=[null,...projectArt.map(src=>{const t=new T.TextureLoader().load(src,()=>queue());t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t})]
 const label=(name,number)=>texture(1024,256,(c,w,h)=>{
   c.beginPath();c.roundRect(4,4,w-8,h-8,32);c.fillStyle='#121b2e';c.fill()
   c.lineWidth=5;c.strokeStyle='#9aafd0';c.stroke()
@@ -143,7 +144,7 @@ caption.style.visibility=index?'visible':'hidden';caption.style.opacity=index?ea
 if(gpu)gpu.render(scene3,camera)
 else if(lastFallback!==index){
 lastFallback=index;canvas.classList.add('still-screen')
-canvas.style.backgroundImage=index?'url("'+textures[index].image.src+'")':'url("assets/icons/sc.svg")'
+canvas.style.backgroundImage=index?'url("'+projectArt[index-1]+'")':'url("assets/icons/sc.svg")'
 canvas.classList.toggle('still-intro',!index)
 canvas.style.left=mobile||!index?'50%':mirrored?'30%':'70%'
 canvas.style.top=mobile?'63%':index?'50%':'65%'

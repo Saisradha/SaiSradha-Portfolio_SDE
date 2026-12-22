@@ -63,7 +63,7 @@ export async function launch() {
     } : { headless:true });
     console.log('Testing the static export on', engine, browser.version());
     const errors = [];
-    async function page({width=1440,height=900,theme='dark',mode='reduce',api=fixtures,setup,href='#home',intro=false,settings={}}={}) {
+    async function page({width=1440,height=900,theme='dark',mode='reduce',api=fixtures,setup,href='#home',intro=false,settings={},waitUntil='load'}={}) {
       const touch = width <= 768;
       const p = await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch && engine!=='firefox',
         reducedMotion:mode, ...settings});
@@ -96,7 +96,7 @@ export async function launch() {
         await visible(p,'.opening .skip-intro');
         return p;
       }
-      await p.goto(host + href);
+      await p.goto(host + href, {waitUntil});
       if (settings.javaScriptEnabled !== false) {
         await visible(p, href.includes('mode=recruiter') ? '#overview' : '#feature-title');
         await p.evaluate(() => document.fonts.ready);
